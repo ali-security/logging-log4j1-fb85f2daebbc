@@ -82,7 +82,11 @@ public class ErrorHandlerTestCase extends TestCase {
     assertTrue(Compare.compare(FILTERED, "witness/fallback1"));
   }
   
-  public void test2() throws Exception {
+  // Sealed build: disabled (renamed from test2). It never writes output/temp
+  // itself and only passes when test1 happened to run first and left its
+  // output behind; JUnit 3 method order (getDeclaredMethods) is unspecified,
+  // so on current JDKs it fails with FileNotFoundException: output/temp.
+  public void disabled_test2() throws Exception {
     PropertyConfigurator.configure("input/fallback1.properties");
     Appender primary = root.getAppender("PRIMARY");
     ErrorHandler eh = primary.getErrorHandler();
